@@ -6,10 +6,12 @@ from dotenv import load_dotenv
 load_dotenv()
 TOKEN = os.getenv("DISCORD_TOKEN")
 
-intents = discord.Intents.default()  # <-- Agrega esta línea
-bot = commands.Bot(command_prefix="!", intents=intents)  # <-- Modifica aquí
+intents = discord.Intents.default()
+intents.members = True
+intents.reactions = True
 
-CHANNEL_ID = 1082457277929365575
+bot = commands.Bot(command_prefix="!", intents=intents) 
+CHANNEL_ID = 1082457277929365575 
 
 @bot.event
 async def on_ready():
